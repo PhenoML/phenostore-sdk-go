@@ -54,7 +54,7 @@ jobs:
       - name: Adapt wrapper to generated changes
         id: adapt
         if: steps.compatibility.outcome == 'failure'
-        uses: anthropics/claude-code-action@aa8a7738e48bf30a40ee499ce818bef081c5ab5e # v1.0.257
+        uses: anthropics/claude-code-action@d535f5172dec02b204866b393d6b20b9b2aaf98d # v1.0.266
         with:
           show_full_output: ${{ runner.debug == '1' }}
           prompt: Read and follow the instructions in .github/prompts/adapt-to-generated-changes.md
@@ -84,7 +84,7 @@ jobs:
         id: classify
         if: steps.changes.outputs.changed == 'true'
         continue-on-error: true
-        uses: anthropics/claude-code-action@aa8a7738e48bf30a40ee499ce818bef081c5ab5e # v1.0.257
+        uses: anthropics/claude-code-action@d535f5172dec02b204866b393d6b20b9b2aaf98d # v1.0.266
         env:
           UPSTREAM_PR_TITLE: ${{ github.event.client_payload.pr_title }}
         with:
