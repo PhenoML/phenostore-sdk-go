@@ -147,10 +147,11 @@ python3 -B -m unittest discover -s .github/scripts/tests -v
 
 ## Dependency maintenance
 
-Dependabot groups monthly updates to SDK runtime dependencies and GitHub Actions
-separately. Routine Go updates target direct dependencies; transitive dependencies
-follow their parents. Security updates remain enabled for both SDK and tooling
-dependencies, including indirect dependencies, in separate security groups.
+Dependabot groups monthly updates to Go dependencies and GitHub Actions
+separately. The generator workflow handles routine `oapi-codegen/runtime`
+updates. Dependabot handles other direct Go dependencies, with transitive
+dependencies following their parents. Dependabot security updates cover SDK
+and tooling dependencies, including the oapi-codegen runtime.
 
 The **Update SDK generator** workflow runs monthly or manually. It calls
 `make update-generator` to upgrade the generator and its companion runtime
