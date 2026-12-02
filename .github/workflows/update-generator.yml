@@ -6,9 +6,12 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "oapi-codegen version (e.g. v2.6.0 or latest)"
+        description: "oapi-codegen version (e.g. v2.9.0 or latest)"
         default: "latest"
         required: true
+      runtime_version:
+        description: "oapi-codegen runtime version (e.g. v1.9.1 or latest)"
+        default: "latest"
 
 permissions:
   contents: read
@@ -24,7 +27,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
 
@@ -37,7 +40,7 @@ jobs:
             --jq '[.[] | select(.isCrossRepository == false) | select(.headRefName | startswith("maintenance/generator-"))][0].headRefName // ""')
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: steps.existing.outputs.branch == ''
         with:
           go-version-file: tools/go.mod
@@ -45,10 +48,11 @@ jobs:
             go.sum
             tools/go.sum
 
-      - name: Upgrade generator, regenerate, and validate SDK
+      - name: Upgrade generator and runtime, regenerate, and validate SDK
         if: steps.existing.outputs.branch == ''
         env:
           GENERATOR_VERSION: ${{ inputs.version || 'latest' }}
+          RUNTIME_VERSION: ${{ inputs.runtime_version || 'latest' }}
           # The isolated tools module may require a newer generator toolchain.
           GOTOOLCHAIN: auto
         run: make update-generator
@@ -59,7 +63,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- go.mod go.sum tools/go.mod tools/go.sum phenostore/gen/generated.go; then
-            echo "Generator and generated client are already current."
+            echo "Generator, runtime, and generated client are already current."
             exit 0
           fi
 
@@ -68,11 +72,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- go.mod go.sum tools/go.mod tools/go.sum phenostore/gen/generated.go
-          git commit -m "fix: update SDK generator and regenerate client"
+          git commit -m "fix: update SDK generator and runtime"
           git push -u origin "$branch"
 
           cat > "$RUNNER_TEMP/generator-pr.md" <<'EOF'
-          Updates the pinned SDK generator and its dependencies, regenerates the client from the committed spec, and tidies SDK dependencies in one change.
+          Updates the pinned SDK generator and runtime together, then regenerates the client from the committed spec.
 
           Build, race tests, and lint passed on the SDK's minimum Go version; generation consistency also passed before opening this PR.
 
@@ -81,5 +85,5 @@ jobs:
           PRs created with GITHUB_TOKEN do not automatically trigger PR workflows. Run CI manually on this branch before merging.
           EOF
           gh pr create --base main --head "$branch" \
-            --title "fix: update SDK generator and regenerate client" \
+            --title "fix: update SDK generator and runtime" \
             --body-file "$RUNNER_TEMP/generator-pr.md"
