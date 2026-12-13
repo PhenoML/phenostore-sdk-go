@@ -18,5 +18,5 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
       # The SDK policy is checked in on main when this workflow is adopted.
-      - uses: PhenoML/sdk-shared-actions/check-sdk-release-title@6ef9258fdc4fe8211a854bd827d9e0028b82eff2
+      - uses: PhenoML/sdk-shared-actions/check-sdk-release-title@996a622009b36304ffdaca200ffa7dc590de5c70
         if: hashFiles('.github/sdk-automation.json') != ''
