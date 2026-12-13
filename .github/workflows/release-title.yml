@@ -17,14 +17,6 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
-      - uses: PhenoML/sdk-shared-actions/check-sdk-release-title@e69a1a5effd753103f9f6d5498bab9f0cd976059
-        with:
-          release-please-workflow: .github/workflows/release-please.yml
-          internal-paths: |
-            .github/**
-            api/openapi.yaml
-            tools/**
-            **/*_test.go
-            examples/**
-            **/*.md
-            Makefile
+      # The SDK policy is checked in on main when this workflow is adopted.
+      - uses: PhenoML/sdk-shared-actions/check-sdk-release-title@3130c528d5c14bbb88d864c024175429b869376b
+        if: hashFiles('.github/sdk-automation.json') != ''

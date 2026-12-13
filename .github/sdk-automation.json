@@ -1,0 +1,37 @@
+{
+  "name": "Go",
+  "upstream": "https://github.com/PhenoML/phenostore",
+  "generated": [
+    "phenostore/gen/generated.go"
+  ],
+  "regeneration": [
+    "api/openapi.yaml"
+  ],
+  "maintenance": [
+    "tools/go.mod",
+    "tools/go.sum",
+    "go.mod",
+    "go.sum"
+  ],
+  "adaptation": {
+    "include": [
+      "phenostore/*",
+      "examples/*",
+      "README.md"
+    ],
+    "tools": [
+      "make",
+      "go"
+    ]
+  },
+  "release": {
+    "include": [
+      "phenostore/*",
+      "go.mod",
+      "go.sum"
+    ],
+    "exclude": [
+      "*_test.go"
+    ]
+  }
+}
