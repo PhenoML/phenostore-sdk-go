@@ -34,7 +34,7 @@ jobs:
 
       - name: Check for an existing maintenance PR
         id: existing
-        uses: PhenoML/sdk-shared-actions/find-generator-pr@3130c528d5c14bbb88d864c024175429b869376b
+        uses: PhenoML/sdk-shared-actions/find-generator-pr@6ef9258fdc4fe8211a854bd827d9e0028b82eff2
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: steps.existing.outputs.branch == ''
@@ -55,7 +55,7 @@ jobs:
 
       - name: Publish validated maintenance changes
         if: steps.existing.outputs.branch == ''
-        uses: PhenoML/sdk-shared-actions/publish-sdk-regeneration@3130c528d5c14bbb88d864c024175429b869376b
+        uses: PhenoML/sdk-shared-actions/publish-sdk-regeneration@6ef9258fdc4fe8211a854bd827d9e0028b82eff2
         with:
           federation-rule: fdrl_011V1ada7WqjYRpXsNLW6wE9
           mode: maintenance

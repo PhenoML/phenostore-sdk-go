@@ -26,7 +26,7 @@ jobs:
 
       - name: Import upstream spec
         if: github.event_name == 'repository_dispatch'
-        uses: PhenoML/sdk-shared-actions/import-dispatched-openapi-spec@3130c528d5c14bbb88d864c024175429b869376b
+        uses: PhenoML/sdk-shared-actions/import-dispatched-openapi-spec@6ef9258fdc4fe8211a854bd827d9e0028b82eff2
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
@@ -50,7 +50,7 @@ jobs:
       - name: Adapt wrapper to generated changes
         id: adapt
         if: steps.compatibility.outcome == 'failure'
-        uses: PhenoML/sdk-shared-actions/adapt-generated-sdk@3130c528d5c14bbb88d864c024175429b869376b
+        uses: PhenoML/sdk-shared-actions/adapt-generated-sdk@6ef9258fdc4fe8211a854bd827d9e0028b82eff2
         with:
           federation-rule: fdrl_011V1ada7WqjYRpXsNLW6wE9
 
@@ -61,7 +61,7 @@ jobs:
         run: make check
 
       - name: Publish validated SDK changes
-        uses: PhenoML/sdk-shared-actions/publish-sdk-regeneration@3130c528d5c14bbb88d864c024175429b869376b
+        uses: PhenoML/sdk-shared-actions/publish-sdk-regeneration@6ef9258fdc4fe8211a854bd827d9e0028b82eff2
         with:
           federation-rule: fdrl_011V1ada7WqjYRpXsNLW6wE9
           adapted: ${{ steps.adapt.outcome == 'success' }}

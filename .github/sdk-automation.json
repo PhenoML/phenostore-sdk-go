@@ -4,9 +4,6 @@
   "generated": [
     "phenostore/gen/generated.go"
   ],
-  "regeneration": [
-    "api/openapi.yaml"
-  ],
   "maintenance": [
     "tools/go.mod",
     "tools/go.sum",
