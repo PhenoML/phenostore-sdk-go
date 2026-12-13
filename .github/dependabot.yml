@@ -1,47 +1,43 @@
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
+  - package-ecosystem: gomod
+    directory: /
     schedule:
-      interval: "monthly"
-    cooldown:
-      default-days: 30
-    groups:
-      github-actions:
-        patterns:
-          - "*"
-  - package-ecosystem: "gomod"
-    directory: "/"
-    schedule:
-      interval: "monthly"
+      interval: monthly
     cooldown:
       default-days: 14
     # update-generator.yml handles routine oapi-codegen runtime updates.
     # Keep Dependabot security updates enabled for the runtime.
     ignore:
-      - dependency-name: "github.com/oapi-codegen/runtime"
+      - dependency-name: github.com/oapi-codegen/runtime
         update-types:
-          - "version-update:semver-major"
-          - "version-update:semver-minor"
-          - "version-update:semver-patch"
-    # Security updates cover both direct and indirect dependencies.
+          - version-update:semver-major
+          - version-update:semver-minor
+          - version-update:semver-patch
     groups:
-      go-dependencies:
-        patterns:
-          - "*"
-      go-security:
-        applies-to: "security-updates"
-        patterns:
-          - "*"
-  - package-ecosystem: "gomod"
-    directory: "/tools"
+      sdk-dependencies:
+        patterns: ["*"]
+      # Cover vulnerable transitive dependencies as well as direct ones.
+      sdk-security:
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: gomod
+    directory: /tools
     schedule:
-      interval: "monthly"
-    # Version updates must regenerate the SDK in update-generator.yml.
-    # Security updates remain enabled and must include regeneration too.
+      interval: monthly
+    # Routine upgrades must regenerate and validate the SDK in the same PR.
+    # Security updates remain enabled and also require regeneration.
     open-pull-requests-limit: 0
     groups:
       generator-security:
-        applies-to: "security-updates"
-        patterns:
-          - "*"
+        applies-to: security-updates
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 30
+    groups:
+      github-actions:
+        patterns: ["*"]

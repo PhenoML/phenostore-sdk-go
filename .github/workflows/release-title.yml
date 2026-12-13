@@ -1,0 +1,15 @@
+name: Check SDK release title
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  release-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: PhenoML/sdk-shared-actions/check-sdk-release-title@df28be08362bc27ac228f240ee967132501aff7e
