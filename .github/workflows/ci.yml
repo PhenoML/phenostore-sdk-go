@@ -18,7 +18,7 @@ jobs:
       SDK_GO_VERSION: "1.26.0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: PhenoML/sdk-shared-actions/validate-sdk-policy@748078d140db166255da8aa1231c20677b7b7d6d
+      - uses: PhenoML/sdk-shared-actions/validate-sdk-policy@5289db66c663ffce95ebd18e4129493a9d3acaa9
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
