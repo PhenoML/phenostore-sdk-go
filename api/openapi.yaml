@@ -1063,10 +1063,11 @@ components:
       schema:
         type: string
     LastModified:
-      description: Last modification timestamp
+      description: Last modification timestamp in HTTP-date format (RFC 9110).
       schema:
         type: string
-        format: date-time
+        format: http-date
+      example: 'Tue, 15 Nov 1994 12:45:26 GMT'
 
   schemas:
     ResourceType:

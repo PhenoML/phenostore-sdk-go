@@ -147,23 +147,28 @@ python3 -B -m unittest discover -s .github/scripts/tests -v
 
 ## Dependency maintenance
 
-Dependabot groups monthly updates to SDK runtime dependencies and GitHub Actions
-separately. Routine Go updates target direct dependencies; transitive dependencies
-follow their parents. Security updates remain enabled for both SDK and tooling
-dependencies, including indirect dependencies, in separate security groups.
+Dependabot groups monthly updates to Go dependencies and GitHub Actions
+separately. The generator workflow handles routine `oapi-codegen/runtime`
+updates. Dependabot handles other direct Go dependencies, with transitive
+dependencies following their parents. Dependabot security updates cover SDK
+and tooling dependencies, including the oapi-codegen runtime.
 
 The **Update SDK generator** workflow runs monthly or manually. It calls
-`make update-generator` to upgrade the generator, regenerate the client from the
-committed spec, tidy dependencies, and run `make check` before opening one
-maintenance PR. An open maintenance PR from this repository targeting `main`
-prevents duplicates. Build, race tests, and lint run on the SDK's minimum Go
-version, with generation checks using the tools module's toolchain. The workflow
-uses `GITHUB_TOKEN`; run **CI** manually on the maintenance branch before merging,
-since these PRs do not automatically trigger PR workflows.
+`make update-generator` to upgrade the generator and its companion runtime
+together, regenerate the client from the committed spec, and run `make check`
+before opening one maintenance PR. An open maintenance PR from this repository
+targeting `main` prevents duplicates. Build, race tests, and lint run on the SDK's
+minimum Go version, with generation checks using the tools module's toolchain.
+The workflow uses `GITHUB_TOKEN`, so run **CI** manually on the maintenance branch
+before merging.
 
-To upgrade and validate the generator locally, run `make update-generator` for
-the latest release or `make update-generator GENERATOR_VERSION=v2.7.1` for a
-specific version.
+Run `make update-generator` to use the latest generator and runtime releases.
+To test a specific pair, set both versions locally or use the corresponding
+inputs on a manual workflow run.
+
+```sh
+make update-generator GENERATOR_VERSION=v2.9.0 RUNTIME_VERSION=v1.9.1
+```
 
 To validate other SDK changes, including generator security PRs:
 
@@ -185,19 +190,11 @@ the full `make check` validation locally before returning success. An incompatib
 generator update fails validation without opening a maintenance PR; the
 automation does not adapt the wrapper to hide a generator compatibility failure.
 
-The generator is currently upgraded to v2.7.1. The public `gen.BearerAuthScopes`
-constant now has a named context-key type to prevent collisions with string keys.
-This is a breaking change: use `string(gen.BearerAuthScopes)` where a string is
-required, and use the typed constant directly when storing or retrieving context
-values. A regression test verifies that the typed key is distinct from a string
-key with the same value.
-
-Versions v2.8.0 and v2.8.1 fail the HTTP contract tests: they parse the
-`Last-Modified` response header as an RFC3339 timestamp, while Phenostore returns
-an HTTP date. The upstream OpenAPI
-header schema must be corrected and synced here before that upgrade can pass.
-Do not bypass the test or edit the imported spec to unblock it. Until then,
-maintenance runs targeting `latest` will fail validation without opening a PR.
+The generator configuration enables `enable-auth-scopes-on-context` to retain
+the public `gen.BearerAuthScopes` constant. Use the typed constant as a context
+key and `string(gen.BearerAuthScopes)` where a string is required. The HTTP
+contract tests also exercise the HTTP-date `Last-Modified` header described in
+the upstream spec.
 
 ## License
 

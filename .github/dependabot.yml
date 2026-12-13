@@ -16,8 +16,15 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 14
-    # Default policy: routine updates for direct dependencies, security
-    # updates for both direct and indirect dependencies. Tooling is separate.
+    # update-generator.yml handles routine oapi-codegen runtime updates.
+    # Keep Dependabot security updates enabled for the runtime.
+    ignore:
+      - dependency-name: "github.com/oapi-codegen/runtime"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
+    # Security updates cover both direct and indirect dependencies.
     groups:
       go-dependencies:
         patterns:

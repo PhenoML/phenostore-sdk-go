@@ -2,19 +2,21 @@
 
 GOLANGCI_LINT_VERSION ?= v2.10.1
 GENERATOR_VERSION ?= latest
-export GENERATOR_VERSION
+RUNTIME_VERSION ?= latest
+export GENERATOR_VERSION RUNTIME_VERSION
 
 # Regenerate from committed api/openapi.yaml
 generate:
 	go generate ./phenostore/
 
-# Upgrade the generator and regenerate in the same change, keeping the SDK's
+# Upgrade the generator and its companion runtime together, keeping the SDK's
 # minimum Go version. The tools module has its own Go version and dependencies.
 update-generator:
 	@set -eu; \
 	sdk_go=$$(go list -m -f '{{.GoVersion}}'); \
 	go -C tools get -tool "github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@$$GENERATOR_VERSION"; \
 	go -C tools mod tidy; \
+	go get "github.com/oapi-codegen/runtime@$$RUNTIME_VERSION"; \
 	$(MAKE) generate; \
 	go mod tidy -go="$$sdk_go"; \
 	$(MAKE) check

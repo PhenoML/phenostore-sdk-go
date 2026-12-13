@@ -3,4 +3,6 @@ generate:
   client: true
   models: true
   embedded-spec: false
+compatibility:
+  enable-auth-scopes-on-context: true
 output: gen/generated.go
