@@ -1,6 +1,5 @@
 {
   "name": "Go",
-  "upstream": "https://github.com/PhenoML/phenostore",
   "generated": [
     "phenostore/gen/generated.go"
   ],

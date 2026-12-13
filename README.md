@@ -134,12 +134,9 @@ Review the title before squash merging. While the SDK is below 1.0,
 release. Use `ci:` or `chore:` for workflow changes. Approve pending CI
 workflows or dispatch CI on the PR branch before merging.
 
-Claude uses Anthropic workload identity federation. On `refs/heads/main`,
-authorize `generate.yml` for `repository_dispatch` and `workflow_dispatch`,
-and `update-generator.yml` for `schedule` and `workflow_dispatch`. The caller
-supplies its repository-specific federation rule ID. The shared actions
-supply the organization, workspace and service account IDs. Enable debug
-logging for Claude diagnostics and start a fresh run after workflow changes.
+Claude authenticates with short-lived credentials through GitHub Actions
+OIDC. The workflow verifies the SHA-256 digest of each incoming OpenAPI
+file and bases the PR description on the staged SDK changes.
 
 ## Dependency maintenance
 

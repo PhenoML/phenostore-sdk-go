@@ -34,7 +34,7 @@ jobs:
 
       - name: Check for an existing maintenance PR
         id: existing
-        uses: PhenoML/sdk-shared-actions/find-generator-pr@996a622009b36304ffdaca200ffa7dc590de5c70
+        uses: PhenoML/sdk-shared-actions/find-generator-pr@8f34e046993ea43ec53a4b090b6507b7cc1145a9
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: steps.existing.outputs.branch == ''
@@ -55,7 +55,10 @@ jobs:
 
       - name: Publish validated maintenance changes
         if: steps.existing.outputs.branch == ''
-        uses: PhenoML/sdk-shared-actions/publish-sdk-regeneration@996a622009b36304ffdaca200ffa7dc590de5c70
+        uses: PhenoML/sdk-shared-actions/publish-sdk-regeneration@8f34e046993ea43ec53a4b090b6507b7cc1145a9
         with:
-          federation-rule: fdrl_011V1ada7WqjYRpXsNLW6wE9
+          organization-id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          workspace-id: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          service-account-id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          federation-rule: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID }}
           mode: maintenance
