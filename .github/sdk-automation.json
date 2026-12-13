@@ -1,5 +1,6 @@
 {
   "name": "Go",
+  "federation_rule_id": "fdrl_011V1ada7WqjYRpXsNLW6wE9",
   "generated": [
     "phenostore/gen/generated.go"
   ],
