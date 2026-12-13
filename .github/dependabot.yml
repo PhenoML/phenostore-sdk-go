@@ -23,6 +23,8 @@ updates:
         patterns: ["*"]
   - package-ecosystem: gomod
     directory: /tools
+    commit-message:
+      prefix: "chore"
     schedule:
       interval: monthly
     # Routine upgrades must regenerate and validate the SDK in the same PR.
@@ -34,6 +36,8 @@ updates:
         patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
+    commit-message:
+      prefix: "chore"
     schedule:
       interval: monthly
     cooldown:
