@@ -117,14 +117,15 @@ examples, and documentation. All checks must then pass before publication.
 Only the imported spec, generated client, and validated handwritten changes are
 included; tooling, dependencies, and workflows are excluded.
 
-The [shared actions](https://github.com/PhenoML/sdk-shared-actions#phenostore-sdk-automation)
+The [shared actions](https://github.com/PhenoML/sdk-shared-actions#sdk-regeneration-and-maintenance)
 maintain one regeneration PR on `sdk/regenerate`. An upstream dispatch closes
 an obsolete PR when the SDK and spec match `main`. A manual run uses the
 committed spec and cannot replace a pending regeneration PR.
 
 Spec-only updates keep the bundled contract current with a `chore:` title.
 Tooling-only upgrades also use `chore:`. For SDK changes, Sonnet proposes a
-Conventional Commit title, summary, changelog and any required migration steps.
+Conventional Commit title, summary, changelog and any required migration steps
+using this repository’s `.github/prompts/generate-pr-metadata.md`.
 Publication checks that the staged tree still matches the validated changes.
 Invalid metadata opens a new draft with a provisional `chore:` title. Updates
 preserve the existing PR's review status.
