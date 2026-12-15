@@ -1,0 +1,22 @@
+name: Check SDK release title
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  release-title:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      # The SDK policy is checked in on main when this workflow is adopted.
+      - uses: PhenoML/sdk-shared-actions/check-sdk-release-title@6b585a6815a494864eb97d2d4fe6902f3493890e # 1.4.0
+        if: hashFiles('.github/sdk-automation.json') != ''

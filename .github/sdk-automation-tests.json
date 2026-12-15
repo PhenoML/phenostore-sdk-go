@@ -1,0 +1,57 @@
+{
+  "phenostore/gen/generated.go": {
+    "generated": true,
+    "adaptable": false,
+    "release": true
+  },
+  "phenostore/gen/types.go": {
+    "generated": false,
+    "adaptable": true,
+    "release": true
+  },
+  "phenostore/client_test.go": {
+    "generated": false,
+    "adaptable": true,
+    "release": false
+  },
+  "phenostore/internal/parser_test.go": {
+    "generated": false,
+    "adaptable": true,
+    "release": false
+  },
+  "examples/basic/main.go": {
+    "generated": false,
+    "adaptable": true,
+    "release": false
+  },
+  "go.mod": {
+    "generated": false,
+    "adaptable": false,
+    "release": true
+  },
+  "go.sum": {
+    "generated": false,
+    "adaptable": false,
+    "release": true
+  },
+  "tools/go.mod": {
+    "generated": false,
+    "adaptable": false,
+    "release": false
+  },
+  "oapi-codegen.yaml": {
+    "generated": false,
+    "adaptable": false,
+    "release": false
+  },
+  "api/openapi.yaml": {
+    "generated": false,
+    "adaptable": false,
+    "release": false
+  },
+  ".github/workflows/ci.yml": {
+    "generated": false,
+    "adaptable": false,
+    "release": false
+  }
+}

@@ -117,33 +117,27 @@ examples, and documentation. All checks must then pass before publication.
 Only the imported spec, generated client, and validated handwritten changes are
 included; tooling, dependencies, and workflows are excluded.
 
-Runs are serialized and maintain one PR from `sdk/regenerate`. Later runs update
-that PR; an upstream dispatch whose SDK already matches `main` closes an obsolete
-regeneration PR without creating an empty commit. Manual runs use the committed
-spec and leave any pending upstream PR open when there are no changes.
-Claude proposes a conventional commit and PR title for actual changes, with a
-fixed `feat:` fallback if classification fails. Review the title's release
-classification before merging.
+The [shared actions](https://github.com/PhenoML/sdk-shared-actions#sdk-regeneration-and-maintenance)
+maintain one regeneration PR on `sdk/regenerate`. An upstream dispatch closes
+an obsolete PR when the SDK and spec match `main`. A manual run uses the
+committed spec and cannot replace a pending regeneration PR.
 
-PRs created with `GITHUB_TOKEN` do not automatically trigger PR workflows. Run
-the **CI** workflow manually on `sdk/regenerate` before merging:
+Spec-only updates keep the bundled contract current with a `chore:` title.
+Tooling-only upgrades also use `chore:`. For SDK changes, Sonnet proposes a
+Conventional Commit title, summary, changelog and any required migration steps
+using this repository’s `.github/prompts/generate-pr-metadata.md`.
+Publication checks that the staged tree still matches the validated changes.
+Invalid metadata opens a new draft with a provisional `chore:` title. Updates
+preserve the existing PR's review status.
 
-```sh
-gh workflow run ci.yml --ref sdk/regenerate
-```
+Review the title before squash merging. While the SDK is below 1.0,
+`feat:` and `fix:` trigger patch releases and `feat!:` triggers a minor
+release. Use `ci:` or `chore:` for workflow changes. Approve pending CI
+workflows or dispatch CI on the PR branch before merging.
 
-Both Claude steps use Anthropic workload identity federation. The federation
-rule must allow this repository on `refs/heads/main` for both
-`repository_dispatch` and `workflow_dispatch`. Re-running an old workflow run
-retains its original workflow commit; trigger a new run after workflow updates.
-Enable debug logging on a run to include Claude's full output.
-
-The publishing and payload-validation regression tests run in CI and can be
-run locally with Python 3, without installing packages:
-
-```sh
-python3 -B -m unittest discover -s .github/scripts/tests -v
-```
+Claude authenticates with short-lived credentials through GitHub Actions
+OIDC. The workflow verifies the SHA-256 digest of each incoming OpenAPI
+file and bases the PR description on the staged SDK changes.
 
 ## Dependency maintenance
 
@@ -159,8 +153,6 @@ together, regenerate the client from the committed spec, and run `make check`
 before opening one maintenance PR. An open maintenance PR from this repository
 targeting `main` prevents duplicates. Build, race tests, and lint run on the SDK's
 minimum Go version, with generation checks using the tools module's toolchain.
-The workflow uses `GITHUB_TOKEN`, so run **CI** manually on the maintenance branch
-before merging.
 
 Run `make update-generator` to use the latest generator and runtime releases.
 To test a specific pair, set both versions locally or use the corresponding

@@ -26,6 +26,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,12 +34,7 @@ jobs:
 
       - name: Check for an existing maintenance PR
         id: existing
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          branch=$(gh pr list --base main --state open --limit 100 --json headRefName,isCrossRepository \
-            --jq '[.[] | select(.isCrossRepository == false) | select(.headRefName | startswith("maintenance/generator-"))][0].headRefName // ""')
-          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+        uses: PhenoML/sdk-shared-actions/find-generator-pr@6b585a6815a494864eb97d2d4fe6902f3493890e # 1.4.0
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         if: steps.existing.outputs.branch == ''
@@ -57,33 +53,8 @@ jobs:
           GOTOOLCHAIN: auto
         run: make update-generator
 
-      - name: Open maintenance PR
+      - name: Publish validated maintenance changes
         if: steps.existing.outputs.branch == ''
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if git diff --quiet -- go.mod go.sum tools/go.mod tools/go.sum phenostore/gen/generated.go; then
-            echo "Generator, runtime, and generated client are already current."
-            exit 0
-          fi
-
-          branch="maintenance/generator-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git checkout -b "$branch"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- go.mod go.sum tools/go.mod tools/go.sum phenostore/gen/generated.go
-          git commit -m "fix: update SDK generator and runtime"
-          git push -u origin "$branch"
-
-          cat > "$RUNNER_TEMP/generator-pr.md" <<'EOF'
-          Updates the pinned SDK generator and runtime together, then regenerates the client from the committed spec.
-
-          Build, race tests, and lint passed on the SDK's minimum Go version; generation consistency also passed before opening this PR.
-
-          Review the generated diff for public API and behavior changes before merging. Adjust the title to `feat:` or `feat!:` if the SDK API changes warrant a minor or major release.
-
-          PRs created with GITHUB_TOKEN do not automatically trigger PR workflows. Run CI manually on this branch before merging.
-          EOF
-          gh pr create --base main --head "$branch" \
-            --title "fix: update SDK generator and runtime" \
-            --body-file "$RUNNER_TEMP/generator-pr.md"
+        uses: PhenoML/sdk-shared-actions/publish-sdk-regeneration@6b585a6815a494864eb97d2d4fe6902f3493890e # 1.4.0
+        with:
+          mode: maintenance
