@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/PhenoML/phenostore-sdk-go/compare/v0.3.0...v0.3.1) (2026-12-15)
+
+
+### Features
+
+* upgrade SDK generator and runtime together ([#49](https://github.com/PhenoML/phenostore-sdk-go/issues/49)) ([d1ad2c7](https://github.com/PhenoML/phenostore-sdk-go/commit/d1ad2c7bc193d1d5744202e737d46d92c9047123))
+
 ## [0.3.0](https://github.com/PhenoML/phenostore-sdk-go/compare/v0.2.0...v0.3.0) (2026-10-28)
 
 
