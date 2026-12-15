@@ -14,6 +14,16 @@
     "adaptable": true,
     "release": false
   },
+  "phenostore/internal/parser_test.go": {
+    "generated": false,
+    "adaptable": true,
+    "release": false
+  },
+  "examples/basic/main.go": {
+    "generated": false,
+    "adaptable": true,
+    "release": false
+  },
   "go.mod": {
     "generated": false,
     "adaptable": false,
